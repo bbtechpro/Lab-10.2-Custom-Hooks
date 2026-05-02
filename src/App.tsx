@@ -1,122 +1,45 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useDebounce } from './components/UseDebounce'
+import { usePagination } from './components/usePagination'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const items = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`)
+  usePagination(items, 10)
+  const [searchTerm] = useState('')
+  useDebounce(searchTerm, 500)
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <h1>Custom Hooks</h1>
+      <p>Search Term: {searchTerm}</p>
+      <p>Debounced Search Term: {useDebounce(searchTerm, 500)}</p>
+      <p>Current Page: {usePagination(items, 10).currentPage}</p>
+      <p>Total Pages: {usePagination(items, 10).totalPages}</p>
+      <p>Start Index: {(usePagination(items, 10).currentPage - 1) * 10}</p>
+      <p>End Index: {usePagination(items, 10).currentPage * 10 - 1}</p>
+      <p>Items on Current Page: {usePagination(items, 10).currentItems.length}</p>
+      <p>Can Next Page: {usePagination(items, 10).currentPage < usePagination(items, 10).totalPages ? 'Yes' : 'No'}</p>
+      <p>Can Previous Page: {usePagination(items, 10).currentPage > 1 ? 'Yes' : 'No'}</p>
+      <p>Go to Page 2: <button onClick={() => usePagination(items, 10).setCurrentPage(2)}>Go</button></p>
+      <p>Next Page: <button onClick={() => usePagination(items, 10).setCurrentPage(usePagination(items, 10).currentPage + 1)}>Next</button></p>
+      <p>Previous Page: <button onClick={() => usePagination(items, 10).setCurrentPage(usePagination(items, 10).currentPage - 1)}>Previous</button></p>
+      <ul>
+        {usePagination(items, 10).currentItems.map(item => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
     </>
   )
 }
 
 export default App
+// currentPage: The current active page number.
+// totalPages: The total number of pages calculated based on totalItems and itemsPerPage.
+// startIndex: The starting index of items for the current page (0-based).
+// endIndex: The ending index of items for the current page (0-based).
+// itemsOnCurrentPage: The actual number of items on the current page (useful for the last page).
+// setPage(pageNumber): A function to jump to a specific page number.
+// nextPage(): A function to go to the next page.
+// prevPage(): A function to go to the previous page.
+// canNextPage: Boolean indicating if there is a next page.
+// canPrevPage: Boolean indicating if there is a previous page.
