@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useDebounce } from './components/UseDebounce'
+import { DebounceSearchDemo } from './components/DebounceSearchDemo'
 import { usePagination } from './components/UsePagination'
 import './App.css'
 
@@ -10,8 +10,6 @@ function App() {
     allItems,
     itemsPerPage
   )
-
-  useDebounce(`${currentPage}-${itemsPerPage}`, 250)
 
   const canPrevPage = currentPage > 1
   const canNextPage = currentPage < totalPages
@@ -30,8 +28,9 @@ function App() {
   }
 
   return (
+    <div className="app-demo-stack">
     <main className="pagination-shell">
-      <h1 className="pagination-shell__title">Pagination Demo</h1>
+      <h1 className="shell-title">Pagination Demo</h1>
 
       <section className="pagination-shell__toolbar" aria-label="List settings">
         <label className="pagination-shell__control" htmlFor="items-per-page">
@@ -103,6 +102,8 @@ function App() {
         ))}
       </nav>
     </main>
+    <DebounceSearchDemo />
+    </div>
   )
 }
 
