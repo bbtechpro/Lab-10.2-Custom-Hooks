@@ -1,16 +1,24 @@
-/* Scoped panel: everything must stay inside the border (padding + wrapping + clamp). */
+/* Panels: shared border/fit constraints; scoped children use border-box */
 
-.pagination-shell,
-.pagination-shell *,
-.pagination-shell *::before,
-.pagination-shell *::after {
-  box-sizing: border-box;
-}
-
-.pagination-shell {
+.app-demo-stack {
   width: 100%;
   max-width: min(56rem, 100%);
   margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.8vw, 1.75rem);
+  box-sizing: border-box;
+}
+
+.app-demo-stack,
+.app-demo-stack * {
+  box-sizing: border-box;
+}
+
+.pagination-shell,
+.debounce-shell {
+  width: 100%;
+  margin-inline: 0;
   padding: clamp(0.875rem, 2.8vw, 1.75rem);
   border: 1px solid #6b7380;
   border-radius: 10px;
@@ -19,13 +27,83 @@
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
-.pagination-shell__title {
+.shell-title {
   margin: 0 0 clamp(1rem, 3vw, 1.35rem);
   text-align: center;
   font-size: clamp(1.25rem, 4vw, 2rem);
   font-weight: 600;
   letter-spacing: 0;
   color: #fff;
+}
+
+.debounce-shell__delay {
+  margin: 0 0 clamp(0.65rem, 2vw, 1rem);
+  font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+}
+
+.debounce-shell__input-label {
+  display: block;
+  margin-bottom: clamp(1rem, 3vw, 1.35rem);
+}
+
+.debounce-shell__input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  color: #f5f8fc;
+  background: #0a0a0a;
+  border: 1px solid #6b7380;
+  border-radius: 6px;
+}
+
+.debounce-shell__input::placeholder {
+  color: #8b95a3;
+}
+
+.debounce-shell__line {
+  margin: 0 0 0.5rem;
+  text-align: left;
+  font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+}
+
+.debounce-shell__line strong {
+  color: #fff;
+}
+
+.debounce-shell__line--debounced strong em {
+  font-style: italic;
+}
+
+.debounce-shell__results {
+  margin-top: clamp(0.5rem, 2vw, 1rem);
+  text-align: left;
+}
+
+.debounce-shell__results-heading {
+  margin: 0 0 0.35rem;
+  font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+  color: #e8eef5;
+}
+
+.debounce-shell__results-body {
+  margin: 0;
+  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  color: #b9c9d9;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .pagination-shell__toolbar {
