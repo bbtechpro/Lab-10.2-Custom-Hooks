@@ -160,4 +160,21 @@ Note
 Focus on the internal logic and API design of your custom Hooks. The visual styling of the demo components is secondary to the correct functionality of the hooks themselves.
 
 Tip
-Test your hooks thoroughly. Consider edge cases. For usePagination, what happens if totalItems is 0? For useDebounce, how does it behave if the delay changes?
+Test your hooks thoroughly. Consider edge cases. For usePagination, what happens if totalItems is 0? 
+- totalPages is 0 (Math.ceil isn’t used on an empty list, so no bogus pages).
+currentItems is [] (slice still lands on an empty range).
+currentPage surfaces as 1 so you never sit on an invalid index; setCurrentPage can’t move you elsewhere when there are no pages.
+Invalid itemsPerPage (0, negative, NaN) is treated as 10 so you never divide by zero or get Infinity pages.
+
+Create a component with an input field.
+As the user types into the input, use the useDebounce hook to get the debounced version of the input’s value.
+Display both the current input value and the debounced value.
+You can simulate an API call or filtering action whenever the debouncedValue changes by logging to the console (e.g., “Searching for: [debouncedValue]”).
+
+For useDebounce, how does it behave if the delay changes?
+- The effect depends on [value, safeDelay]. When delay changes, React runs the cleanup from the last effect run, which clearTimeout’s the old timer, then schedules a new timeout with the new delay. So a pending debounce is reset from “now,” not from when typing started.
+
+Non-finite delay (NaN) falls back to 500 ms; negative delay is clamped to 0 (fires as soon as timers flush).
+
+Example Usage Component (DebounceSearchDemo.tsx):
+
